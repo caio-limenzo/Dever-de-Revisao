@@ -1,15 +1,21 @@
-n = int(input("Fala um numero"))
-def operacao(n):
-    soma = 0
-    operacoes = 0 
-    for i in range(1, n + 1):
-        soma += i
-        operacoes += 1
-    formula = n * (n + 1) // 2
+presencas = {
+    "Segunda":   ["Ana", "Bruno", "Carlos", "Diana"],
+    "Terça":     ["Ana", "Carlos", "Diana"],
+    "Quarta":    ["Ana", "Bruno", "Carlos", "Diana"],
+    "Quinta":    ["Ana", "Carlos"],
+    "Sexta":     ["Ana", "Bruno", "Carlos", "Diana"]
+}
+tododia = set.intersection(*presencas.values())
+totalalunos = set.union(*presencas.values())
+faltou = totalalunos - tododia
 
-    print(f"Soma: {soma}")
-    print(f"Operações: {operacoes}")
-    print(f"Formula: {formula}")
-    if soma is formula:
-        print("A formula é igual a soma dos numeros consecutivos")
-operacao(n)
+alunospresencas = {aluno: 0 for aluno in totalalunos}
+for dia, alunos in presencas.items():
+    for aluno in alunos:
+        alunospresencas[aluno] += 1
+
+print("Presentes todos os dias:", tododia)
+print("Faltaram em pelo menos um dia:", faltou)
+print("Número total de presenças por aluno:")
+for aluno, total in alunospresencas.items():
+    print(f" - {aluno}: {total} presenças")

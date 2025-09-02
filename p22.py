@@ -1,16 +1,11 @@
-def checarsenha():
-    senhacorreta = "senha123"
-    tentativas = 0
-
-    while tentativas < 3:
-        senha = input(f"Digite a senha({3 - tentativas} tentativas restantes): ")
-
-        if senha == senhacorreta:
-            print("Bem-vindo!")
-            return
-        else:
-            print("Senha incorreta.")
-            tentativas += 1
-
-    print("Acesso bloqueado.")
-checarsenha()
+import math
+def viagens():
+    todas = []
+    for i in range(7):
+        km = float(input("Diga as distâncias"))
+        todas.append(km)
+    soma = sum(todas)
+    print(f"O total de foi de {soma} km")
+    print(f"A maior distancia foi {max(todas)} e a menor {min(todas)}")
+    media = math.ceil(soma / len(todas))
+viagens()

@@ -1,10 +1,30 @@
-def notasuau():
-    notas = [1, 3, 6, 6, 7, 7, 7, 8, 9, 10]
-    media = round(sum(notas)/len(notas), 2)
-    print(f"A media da turma foi de {media} pontos")
-    print(f"A menor nota foi {notas[0]}, que lixo")
-    print(f"A maior nota foi {notas[-1]}, brabo")
-    acima_da_media = sum(1 for nota in notas if nota > media)
-    porcentage = round((acima_da_media/len(notas)) * 100)
-    print(f"{porcentage}% dos alunos estao acima da media")
-notasuau()
+def mercadin():
+    produtos = [
+        ["Arroz", 10, 5.50],
+        ["Feijao", 3, 7.20],
+        ["Macarrao", 8, 4.00],
+        ["Oleo", 2, 6.30],
+        ["Açucar", 12, 3.80]
+    ]
+    maximos = []
+    for nome, quantidade, preco in produtos:
+            total = quantidade * preco
+            maximos.append(total)
+            print(f"{nome}: {quantidade} unidades × R${preco:.2f} = R${total:.2f}")
+    print(round(sum(maximos)))
+    print(max(maximos))
+    abaixod5 = [nome for nome, qtd, _ in produtos if qtd < 5]
+    print("Produtos com estoque abaixo de 5:", abaixod5)
+    
+    busca = input("Digite o nome do produto que deseja buscar: ").capitalize()
+    encontrado = None
+    for nome, qtd, preco in produtos:
+        if nome == busca:
+            encontrado = [nome, qtd, preco]
+            break
+
+    if encontrado:
+        print(f"Produto encontrado: {encontrado[0]} | Quantidade: {encontrado[1]} | Preço: R${encontrado[2]:.2f}")
+    else:
+        print("Produto não encontrado")
+mercadin()
